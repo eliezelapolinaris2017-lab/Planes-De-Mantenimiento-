@@ -1,0 +1,22 @@
+<div id="paypal-button-container-P-33057957FS6066254NDP5G3A"></div>
+<script src="https://www.paypal.com/sdk/js?client-id=AWH-mwPFXBHLkFMJGND-9UWSPeGY4WYUT9tNhv2Zecwhm8STO8kdnaETjOInT75MVWYL36w3iENmhwfO&vault=true&intent=subscription" data-sdk-integration-source="button-factory"></script>
+<script>
+  paypal.Buttons({
+      style: {
+          shape: 'rect',
+          color: 'gold',
+          layout: 'vertical',
+          label: 'subscribe'
+      },
+      createSubscription: function(data, actions) {
+        return actions.subscription.create({
+          /* Creates the subscription */
+          plan_id: 'P-33057957FS6066254NDP5G3A',
+          quantity: 1 // The quantity of the product for a subscription
+        });
+      },
+      onApprove: function(data, actions) {
+        alert(data.subscriptionID); // You can add optional success message for the subscriber here
+      }
+  }).render('#paypal-button-container-P-33057957FS6066254NDP5G3A'); // Renders the PayPal button
+</script>
